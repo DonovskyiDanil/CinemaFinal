@@ -1,0 +1,32 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:14
+    restart: always
+    environment:
+      POSTGRES_DB: cinema
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 12345
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./backend/src/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - cinema-network
+
+  backend:
+    build: ../server
+    restart: always
+    ports:
+      - "5010:5009"
+    env_file:
+      - ../server/.env
+    depends_on:
+      - postgres
+    networks:
+      - cinema-network
+
+networks:
+  cinema-network:
+    driver: bridge

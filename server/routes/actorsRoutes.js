@@ -8,4 +8,5 @@ router.post("/", actorsController.create);
 router.put("/:id", actorsController.update);
 router.delete("/:id", actorsController.remove);
 
-module.exports = router;
+module.exports = router;  // ✅ только роутер
+

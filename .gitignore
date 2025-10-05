@@ -4,7 +4,10 @@ package-lock.json
 db.json
 .log.tmp
 # dependencies
-/node_modules
+node_modules/
+client/node_modules/
+server/node_modules/
+*.cache/
 /.pnp
 .pnp.js
 

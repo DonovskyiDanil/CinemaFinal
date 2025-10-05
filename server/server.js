@@ -1,5 +1,6 @@
 const express = require("express");
 const cors = require("cors");
+const { Pool } = require("pg");
 
 
 const actorsRoutes = require("./routes/actorsRoutes");
@@ -9,12 +10,27 @@ const moviesRoutes = require("./routes/moviesRoutes");
 const nationalitiesRoutes = require("./routes/nationalitiesRoutes");
 const studiosRoutes = require("./routes/studiosRoutes");
 
+
 const app = express();
-
-
 app.use(cors());
 app.use(express.json());
 
+
+const pool = new Pool({
+  host: process.env.PGHOST || "127.0.0.1",
+  user: process.env.PGUSER || "postgres",
+  password: process.env.PGPASSWORD || "12345",
+  database: process.env.PGDATABASE || "Cinema",
+  port: process.env.PGPORT || 5432,
+});
+
+pool
+  .connect()
+  .then(() => console.log("Connected to PostgreSQL"))
+  .catch((err) => console.error("Database connection error:", err));
+
+
+app.set("db", pool);
 
 app.use("/api/actors", actorsRoutes);
 app.use("/api/directors", directorsRoutes);
@@ -23,5 +39,11 @@ app.use("/api/movies", moviesRoutes);
 app.use("/api/nationalities", nationalitiesRoutes);
 app.use("/api/studios", studiosRoutes);
 
-const PORT = 5009;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+app.get("/", (req, res) => {
+  res.send("🎬 Cinema API is running on port 5009");
+});
+
+
+const PORT = process.env.PORT || 5009;
+app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
