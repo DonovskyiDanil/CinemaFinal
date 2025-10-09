@@ -2,7 +2,8 @@ version: '3.9'
 
 services:
   postgres:
-    image: postgres:14
+    image: postgres:16-alpine
+    container_name: cinema-postgres
     restart: always
     environment:
       POSTGRES_DB: cinema
@@ -11,17 +12,21 @@ services:
     ports:
       - "5432:5432"
     volumes:
-      - ./backend/src/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./server/src/db/init.sql:/docker-entrypoint-initdb.d
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - cinema-network
 
   backend:
-    build: ../server
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cinema-backend
     restart: always
     ports:
       - "5010:5009"
     env_file:
-      - ../server/.env
+      - ./.env
     depends_on:
       - postgres
     networks:
@@ -30,3 +35,6 @@ services:
 networks:
   cinema-network:
     driver: bridge
+
+volumes:
+  postgres_data:

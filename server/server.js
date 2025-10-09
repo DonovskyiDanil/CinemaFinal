@@ -15,14 +15,16 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+require("dotenv").config();
 
 const pool = new Pool({
-  host: process.env.PGHOST || "127.0.0.1",
-  user: process.env.PGUSER || "postgres",
-  password: process.env.PGPASSWORD || "12345",
-  database: process.env.PGDATABASE || "Cinema",
-  port: process.env.PGPORT || 5432,
+  host: process.env.DB_HOST || "127.0.0.1",
+  user: process.env.DB_USER || "postgres",
+  password: process.env.DB_PASSWORD || "12345",
+  database: process.env.DB_NAME || "cinema",
+  port: process.env.DB_PORT || 5432,
 });
+
 
 pool
   .connect()
